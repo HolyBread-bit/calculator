@@ -218,8 +218,10 @@ internal sealed class CalculatorWindow : Form
         if (string.IsNullOrWhiteSpace(expression.Text)) return;
         try
         {
-            answer = Expression.Calculate(expression.Text, degrees).ToString("G14", CultureInfo.InvariantCulture);
-            result.Text = answer;
+            double value = Expression.Calculate(expression.Text, degrees);
+            // Keep enough digits to round-trip the value when continuing a calculation.
+            answer = value.ToString("G17", CultureInfo.InvariantCulture);
+            result.Text = value.ToString("G14", CultureInfo.InvariantCulture);
         }
         catch (FormatException error)
         {
